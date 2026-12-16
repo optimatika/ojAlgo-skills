@@ -17,7 +17,7 @@
     "This ojAlgo model returns INFEASIBLE. Help me find which constraint is the problem.",
     "Items have values 10, 13, 7, 8 and weights 5, 6, 3, 4; the bag holds 10. Solve it on the Optimisation Service."
   ],
-  "serviceDescription": "With the Optimisation Service connected, the assistant can also solve models itself. solve takes a linear, quadratic or mixed-integer model as text (LP, MPS or ojAlgo's EBM format) and returns the solution state, the objective value and each variable's value by name; translate converts a model between those formats; environment reports the limits. The plugin uses the service's shared instance, which needs no account and takes models of up to 1,000 variables or constraints and solves of up to 60 seconds. It is meant for getting started and tests, not production.",
+  "serviceDescription": "With the Optimisation Service connected, the assistant can also solve models itself. solve takes a linear, quadratic or mixed-integer model as text (LP, MPS or ojAlgo's EBM format) and returns the solution state, the objective value and each variable's value by name; translate converts a model between those formats; environment reports the limits. The plugin uses the service's shared instance, which needs no account and takes models of up to 1,000 variables or constraints. Most linear and quadratic models solve in milliseconds; a solve that is still running after 60 seconds is stopped. It is meant for getting started and tests, not production.",
   "review": {
     "test_cases": {
       "positive": [

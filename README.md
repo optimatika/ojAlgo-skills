@@ -23,6 +23,8 @@ With the first one, an assistant that is asked to allocate, assign, schedule, pa
 
 **Claude (chat, Cowork, Claude Code):** the plugin is listed in Claude's plugin directory as **ojAlgo**. Add it from there.
 
+**ChatGPT and Codex:** the plugin is listed in OpenAI's plugin directory as **ojAlgo**: [chatgpt.com/plugins/…](https://chatgpt.com/plugins/plugin_asdk_app_6afd960513588191bd103e6d03d23d12). Add it from there.
+
 **Claude Code, from this repository:**
 
 ```text
@@ -30,7 +32,7 @@ With the first one, an assistant that is asked to allocate, assign, schedule, pa
 /plugin install ojalgo@ojalgo
 ```
 
-**MCP server:** the plugin connects to the Optimisation Service's MCP server on the public shared instance, `https://service-api.optimatika.se/optimisation/mcp` (tools `solve`, `translate`, `environment`; free, no sign-up, within the limits of a server without a licence key). Any assistant that supports remote MCP servers can connect to it directly.
+**MCP server:** the Optimisation Service also has an MCP server on the public shared instance, `https://service-api.optimatika.se/optimisation/mcp` (tools `solve`, `translate`, `environment`; free, no sign-up, within the limits of a server without a licence key). Any assistant that supports remote MCP servers can connect to it directly.
 
 [![Optimatika Optimisation Service MCP connector](https://glama.ai/mcp/connectors/se.optimatika/optimisation-service/badges/score.svg)](https://glama.ai/mcp/connectors/se.optimatika/optimisation-service)
 

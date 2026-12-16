@@ -87,7 +87,7 @@ with open("model.lp", "rb") as f:
 submitted.raise_for_status()
 key = submitted.json()["key"]
 
-deadline = time.time() + 600          # the server has no time limit; set your own
+deadline = time.time() + 600          # the server's own limit is only a safety net; set yours
 delay = 0.1
 while True:
     poll = requests.get(f"{SERVER}/optimisation/v1/poll-result/{key}", timeout=30)
@@ -114,7 +114,7 @@ if state in ("OPTIMAL", "FEASIBLE"):
 ## Rules
 
 1. **`DONE` means stop polling, not that there is a solution.** An aborted solve, or one that failed outright, is `DONE` with no `result` field. Then check the state before using the numbers: `OPTIMAL` is a proven optimum; `FEASIBLE` is a usable solution not proven optimal. `INFEASIBLE`, `UNBOUNDED` and `FAILED` carry no solution to use.
-2. **Set your own time limit and back off between polls.** The server has no solve timeout; a large MIP can run for a long time by design. When you give up, `POST /optimisation/v1/abort/{key}` so the server stops working on it.
+2. **Set your own time limit and back off between polls.** The server's own time limits are only a safety net, by default 24 hours, or one hour once it has a feasible solution, so a hard MIP can run for a long time by design. When you give up, `POST /optimisation/v1/abort/{key}` so the server stops working on it.
 3. **Map the vector by variable order.** The solution has no names. Keep the list of variables in the order they were written to the model file.
 4. **Round integer and binary values.** Solvers return 0.9999999 for 1; never compare with `==`.
 5. **Handle the status codes.** `400`: the model could not be parsed, or an unknown format or sense. `404`: unknown key, or a result that expired (results are kept one hour after last access). `429`: the queue is full; retry with backoff. `500`: the solve failed; the detail is in the server log, not the response.
@@ -122,7 +122,7 @@ if state in ("OPTIMAL", "FEASIBLE"):
 
 ## Getting a server
 
-- **MCP tools:** with the ojAlgo plugin, or the MCP server `https://service-api.optimatika.se/optimisation/mcp` connected, the assistant has the tools `solve`, `translate` and `environment` on the shared instance. Use `solve` to check a formulation or answer a one-off question; write the user's application against the API above.
+- **MCP tools:** with the MCP server `https://service-api.optimatika.se/optimisation/mcp` connected, the assistant has the tools `solve`, `translate` and `environment` on the shared instance. Use `solve` to check a formulation or answer a one-off question; write the user's application against the API above.
 - **To start and to test:** Optimatika's public shared instance, free and without sign-up. For production the user runs their own instance. Without a licence key it runs like any server without one (below). Never send it confidential models.
 
   ```
@@ -130,7 +130,7 @@ if state in ("OPTIMAL", "FEASIBLE"):
   ```
 
 - **For production:** the user runs their own instance from the public image `ghcr.io/optimatika/optimisation-service` (port 8080, health check at `/health`). Locally: `docker run -p 8080:8080 ghcr.io/optimatika/optimisation-service`. It runs anywhere containers run. Two rules: keep it to **one instance per service**, because queued models and results live in memory on the instance that accepted them; and keep it **inside the user's network**, because the service has no authentication of its own.
-- **Free without a licence key:** ojAlgo's own solvers, one vCPU, models of up to 1,000 variables or constraints, and short time limits. A larger model comes back `FAILED`; a hard one may come back `FEASIBLE` rather than `OPTIMAL`.
+- **Free without a licence key:** ojAlgo's own solvers, one vCPU, and models of up to 1,000 variables or constraints. Most LP and QP models solve in milliseconds; a solve that is still running after 60 seconds, or after 30 once it has a feasible solution, is stopped. A larger model comes back `FAILED`; a hard one may come back `FEASIBLE` rather than `OPTIMAL`.
 - **With a licence key:** the full solver suite on every vCPU the server is given, within its configurable limits on size and solve time. Keys come with an Optimatika Subscription, which includes support: https://www.optimatika.se/subscription/ How to set the key on the user's own instance, or send it to the shared instance, is in the documentation: https://www.optimatika.se/optimisation-service/docs/#deployment. The key is a secret: never write it into code. Do not invent prices or plan details; point to that page.
 - **To see what a server is:** `GET /optimisation/v1/environment` returns its build, licence state and available solvers. Those are the solvers it has, each assumed to work until it turns out not to; add `?verify=true` to have it run its solver self-test first (once per server), and the list is then what passed, with `"verified": true`.
 

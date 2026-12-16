@@ -116,14 +116,14 @@ These are the names ojAlgo's `ExpressionsBasedModel` uses too, from ojAlgo 57.7.
 ## Rules
 
 1. **Check `isOptimal()` or `isFeasible()` before reading values.** Without a feasible result the variables hold no solution.
-2. **Put a time limit on waiting**: a timeout on `get(...)` at level 3a, your own deadline in the polling loop at level 2. The server has no solve time limit. To give up on a solve, call `cancel(true)` on the `Future`: that also aborts it on the server and frees the worker. `cancel(false)` only stops waiting locally.
+2. **Put a time limit on waiting**: a timeout on `get(...)` at level 3a, your own deadline in the polling loop at level 2. The server's own time limits are only a safety net, by default 24 hours, or one hour once it has a feasible solution, so a hard MIP can run for a long time by design. To give up on a solve, call `cancel(true)` on the `Future`: that also aborts it on the server and frees the worker. `cancel(false)` only stops waiting locally.
 3. **Read integer and binary values rounded.** `intValue()` and `longValue()` round; `booleanValue()` is true above 0.5. Never compare a value with `==`.
 4. **Create the client once and reuse it.** Create a new `OptModel` per problem.
 5. **Print `client.getServiceEnvironment()` when something is unexpected.** It shows the server's build, licence state and available solvers.
 
 ## Getting a server
 
-- **MCP tools:** with the ojAlgo plugin, or the MCP server `https://service-api.optimatika.se/optimisation/mcp` connected, the assistant has the tools `solve`, `translate` and `environment` on the shared instance. Use `solve` to check a formulation or answer a one-off question; write the user's application against the API above.
+- **MCP tools:** with the MCP server `https://service-api.optimatika.se/optimisation/mcp` connected, the assistant has the tools `solve`, `translate` and `environment` on the shared instance. Use `solve` to check a formulation or answer a one-off question; write the user's application against the API above.
 - **To start and to test:** Optimatika's public shared instance, free and without sign-up. For production the user runs their own instance. Without a licence key it runs like any server without one (below). Never send it confidential models.
 
   ```
@@ -131,7 +131,7 @@ These are the names ojAlgo's `ExpressionsBasedModel` uses too, from ojAlgo 57.7.
   ```
 
 - **For production:** the user runs their own instance from the public image `ghcr.io/optimatika/optimisation-service` (port 8080, health check at `/health`). Locally: `docker run -p 8080:8080 ghcr.io/optimatika/optimisation-service`. It runs anywhere containers run. Two rules: keep it to **one instance per service**, because queued models and results live in memory on the instance that accepted them; and keep it **inside the user's network**, because the service has no authentication of its own.
-- **Free without a licence key:** ojAlgo's own solvers, one vCPU, models of up to 1,000 variables or constraints, and short time limits. A larger model comes back `FAILED`; a hard one may come back `FEASIBLE` rather than `OPTIMAL`.
+- **Free without a licence key:** ojAlgo's own solvers, one vCPU, and models of up to 1,000 variables or constraints. Most LP and QP models solve in milliseconds; a solve that is still running after 60 seconds, or after 30 once it has a feasible solution, is stopped. A larger model comes back `FAILED`; a hard one may come back `FEASIBLE` rather than `OPTIMAL`.
 - **With a licence key:** the full solver suite on every vCPU the server is given, within its configurable limits on size and solve time. Keys come with an Optimatika Subscription, which includes support: https://www.optimatika.se/subscription/ How to set the key on the user's own instance, or give it to the client for the shared instance (client 1.1.0 or later), is in the documentation: https://www.optimatika.se/optimisation-service/docs/#deployment and https://www.optimatika.se/optimisation-service/docs/#client-library. The key is a secret: never write it into code. Do not invent prices or plan details; point to that page.
 - **To see what a server is:** `GET /optimisation/v1/environment` returns its build, licence state and available solvers. Those are the solvers it has, each assumed to work until it turns out not to; add `?verify=true` to have it run its solver self-test first (once per server), and the list is then what passed, with `"verified": true`.
 
