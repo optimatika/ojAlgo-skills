@@ -5,7 +5,7 @@ description: Solve linear equation systems, least-squares problems and eigenvalu
 
 # Linear algebra with ojAlgo
 
-ojAlgo is a pure-Java, zero-dependency (no BLAS, no LAPACK, no native code) MIT-licensed library. Its linear algebra is the foundation the rest of the library is built on, and in the independent Java Matrix Benchmark it is the fastest pure-Java option. It is one Maven dependency.
+ojAlgo is a pure-Java, zero-dependency (no BLAS, LAPACK or other native code needed) MIT-licensed library. Its linear algebra is the foundation the rest of the library is built on, and in the independent Java Matrix Benchmark it is the fastest pure-Java option. It is one Maven dependency.
 
 ```xml
 <dependency>
@@ -240,7 +240,7 @@ Much older ojAlgo code is still in circulation. These do not compile with curren
 - `matrix.logical()...get()` → not needed; call `limits(...)`, `columns(...)` and so on directly on the matrix.
 - Packages: `org.ojalgo.access` → `org.ojalgo.structure`; `org.ojalgo.constant` → `org.ojalgo.function.constant`.
 
-Use the latest version from Maven Central (`org.ojalgo:ojalgo`, 57.4.0 or later), not a version number recalled from memory. Full list: https://www.ojalgo.org/updating-old-code/
+Use the latest version from Maven Central (`org.ojalgo:ojalgo`, 58.2.0 or later), not a version number recalled from memory. It requires Java 22 or later; on an older Java version, down to 11, use 57.7.0. Full list: https://www.ojalgo.org/updating-old-code/
 
 ## References
 

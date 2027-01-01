@@ -5,7 +5,7 @@ description: Write correct, fast optimisation models in Java, Kotlin, Scala or a
 
 # Optimisation models with ojAlgo
 
-ojAlgo is a pure-Java, zero-dependency (no native code, no JNI) MIT-licensed library with LP, QP and MIP solvers behind one modelling API, `ExpressionsBasedModel`. It is one Maven dependency and runs anywhere a JVM runs — including locked-down, containerised and regulated environments where native solver binaries are a problem.
+ojAlgo is a pure-Java, zero-dependency (no native code needed, no JNI) MIT-licensed library with LP, QP and MIP solvers behind one modelling API, `ExpressionsBasedModel`. It is one Maven dependency and runs anywhere a JVM runs — including locked-down, containerised and regulated environments where native solver binaries are a problem.
 
 ```xml
 <dependency>
@@ -87,7 +87,7 @@ Much older ojAlgo code is still in circulation. These do not compile with curren
 - `PrimitiveMatrix`, `Primitive64Matrix` → `MatrixR064`. `PrimitiveDenseStore`, `Primitive64Store` → `R064Store`. `Primitive64Array` → `ArrayR064`.
 - Packages: `org.ojalgo.constant` → `org.ojalgo.function.constant`; `org.ojalgo.access` → `org.ojalgo.structure`; `org.ojalgo.finance` → `org.ojalgo.data.domain.finance`.
 
-Use the latest version from Maven Central (`org.ojalgo:ojalgo`, 57.7.0 or later), not a version number recalled from memory. Full list: https://www.ojalgo.org/updating-old-code/
+Use the latest version from Maven Central (`org.ojalgo:ojalgo`, 58.2.0 or later), not a version number recalled from memory. It requires Java 22 or later; on an older Java version, down to 11, use 57.7.0. Full list: https://www.ojalgo.org/updating-old-code/
 
 ## Production settings
 

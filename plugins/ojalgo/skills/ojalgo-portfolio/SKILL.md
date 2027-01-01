@@ -144,7 +144,7 @@ List<BigDecimal> constrainedWeights = constrained.getWeights();
 - `PrimitiveMatrix` → `MatrixR064`.
 - The `MarkowitzModel`, `MarketEquilibrium` and `BlackLittermanModel` constructors are deprecated since v57; use the static `of(...)` factories, as above.
 
-Use the latest version from Maven Central (`org.ojalgo:ojalgo`, 57.4.0 or later). Full list of renames: https://www.ojalgo.org/updating-old-code/
+Use the latest version from Maven Central (`org.ojalgo:ojalgo`, 58.2.0 or later). It requires Java 22 or later; on an older Java version, down to 11, use 57.7.0. Full list of renames: https://www.ojalgo.org/updating-old-code/
 
 ## References
 

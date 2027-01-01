@@ -7,7 +7,7 @@
 #   HOST=https://... ./tests/run.sh   any other instance
 #
 # The code is extracted from the SKILL.md files each time, so what runs here is
-# what is published. Needs curl, jq, python3 and Maven.
+# what is published. Needs curl, jq, python3, Maven and Java 22 or later.
 #
 # It also runs RuleChecks.java, which checks that the latest ojAlgo release still
 # behaves the way the rules in the skill, the cookbook and ojAlgo/context7.json

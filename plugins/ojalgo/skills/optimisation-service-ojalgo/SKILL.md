@@ -22,7 +22,7 @@ The service can be used at three levels. Each builds on the one before.
 | 3a | **`OptModel`**, a modeller on top of the client | JVM code that builds the model in code and does not use ojAlgo, or must run on an older Java version. | `optimisation-service-client` |
 | 3b | ojAlgo's **`ExpressionsBasedModel`**, with the client plugged in as a remote solver | The application already uses ojAlgo, or can run on the latest Java version. | `optimisation-service-ojalgo` |
 
-There are two modellers at level 3 for a reason. `OptModel` ships in the client library, needs no ojAlgo dependency, and is kept working on older Java versions. `ExpressionsBasedModel` is ojAlgo's own, far richer modeller; ojAlgo follows the Java release train, and from Java 28 on it will always require the latest Java version. Do not move a project to ojAlgo just to use the service, and do not rewrite existing ojAlgo models as `OptModel`.
+There are two modellers at level 3 for a reason. `OptModel` ships in the client library, needs no ojAlgo dependency, and is kept working on older Java versions. `ExpressionsBasedModel` is ojAlgo's own, far richer modeller; ojAlgo follows the Java release train: version 58 requires Java 22 or later, and from Java 28 on it will always require the latest Java version. Do not move a project to ojAlgo just to use the service, and do not rewrite existing ojAlgo models as `OptModel`.
 
 For a step-by-step comparison of the two modellers, and how to translate a model from one to the other, read `references/modellers.md`.
 
@@ -46,7 +46,7 @@ Add the client. It has no dependencies of its own.
 </dependency>
 ```
 
-Requires ojAlgo 57.7.0 or later, for the names below and for the solution being written into the variables after `submit(...)`.
+Requires ojAlgo 57.7.0 or later, for the names below and for the solution being written into the variables after `submit(...)`. ojAlgo 58 and later require Java 22 or later.
 
 ```java
 import java.util.concurrent.TimeUnit;
