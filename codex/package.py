@@ -57,8 +57,7 @@ skills.sort(key=lambda s: (order.index(s[0]) if s[0] in order else len(order), s
 long_description = (claude["description"] + "\n\n" + listing["serviceDescription"] + "\n\nSkills:\n"
                     + "\n".join("- " + name + ": " + text for name, text in skills))
 
-# The Claude plugin's MCP server, as OpenAI takes it: the address only. A public submission refuses server headers,
-# and the licence key in Claude's header comes from a userConfig prompt that OpenAI does not have.
+# The Claude plugin's MCP server, as OpenAI takes it: the address only. A public submission refuses server headers.
 servers = json.loads((plugin / ".mcp.json").read_text(encoding="utf-8"))["mcpServers"]
 mcp = {"mcpServers": {name: {"url": server["url"]} for name, server in servers.items()}}
 
